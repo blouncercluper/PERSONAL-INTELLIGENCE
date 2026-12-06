@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const KEY='blouncer_productivity_v1', $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const today=()=>new Date().toISOString().slice(0,10), money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(+n||0);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}, money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(+n||0);
 let db;try{db=JSON.parse(localStorage.getItem(KEY)||'{"tasks":[],"transactions":[]}')}catch(e){db={tasks:[],transactions:[]}};db.tasks=Array.isArray(db.tasks)?db.tasks:[];db.transactions=Array.isArray(db.transactions)?db.transactions:[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Penyimpanan penuh. Buat backup terlebih dahulu.')}};
 let page='tasks',filter='all';const nav=$('#nav'),view=$('#view'),title=$('#pageTitle');if(!nav||!view||!title)return;
