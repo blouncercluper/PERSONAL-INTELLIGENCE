@@ -5,6 +5,6 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise
 self.addEventListener('fetch',e=>{
  const req=e.request;
  if(req.mode==='navigate'){
-  e.respondWith((async()=>{const cached=await caches.match('./index.html');let res=cached||await fetch(req);if(!res.ok)return res;const html=await res.text();const injected=html.includes('productivity.js')?html:html.replace('</body>','<script src="./productivity.js"><\\/script></body>');return new Response(injected,{status:res.status,statusText:res.statusText,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}})})());
+  e.respondWith((async()=>{const cached=await caches.match('./index.html');let res=cached||await fetch(req);if(!res.ok)return res;const html=await res.text();const injected=html.includes('productivity.js')?html:html.replace('</body>','<script src="./productivity.js"></scr'+'ipt></body>');return new Response(injected,{status:res.status,statusText:res.statusText,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}})})());
  }else e.respondWith(caches.match(req).then(hit=>hit||fetch(req)));
 });
